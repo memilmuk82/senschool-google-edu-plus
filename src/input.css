@@ -167,8 +167,7 @@
     top: 0;
     height: var(--header-height);
     border-bottom: 1px solid var(--line);
-    background: rgb(255 255 255 / 96%);
-    backdrop-filter: blur(12px);
+    background: #fff;
   }
 
   .site-header__inner {
@@ -805,6 +804,22 @@
     color: var(--muted);
     font-size: 0.72rem;
     font-weight: 700;
+  }
+
+  #cover {
+    flex-direction: column;
+  }
+
+  #cover .page-turn {
+    position: static;
+    width: min(100%, 73.75rem);
+    margin: clamp(1.5rem, 4vh, 2.5rem) auto 0;
+  }
+
+  #instructor .page-turn {
+    position: static;
+    width: 100%;
+    margin-top: clamp(1rem, 3vh, 1.75rem);
   }
 
   .instructor-layout {
