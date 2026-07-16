@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>페이지를 찾을 수 없습니다 | 교사 연수 자료</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #172033;
+        background: #f6f8fb;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+      }
+
+      main {
+        width: min(100%, 42rem);
+        padding: clamp(1.5rem, 5vw, 3rem);
+        border: 1px solid #d7ddea;
+        border-radius: 1rem;
+        background: #fff;
+        box-shadow: 0 1rem 2.5rem rgb(23 32 51 / 8%);
+      }
+
+      .eyebrow {
+        margin: 0 0 .75rem;
+        color: #3154a4;
+        font-weight: 750;
+        letter-spacing: .04em;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.8rem, 6vw, 3rem);
+        line-height: 1.2;
+      }
+
+      p { margin: 1rem 0 0; line-height: 1.7; }
+
+      a {
+        min-height: 2.75rem;
+        margin-top: 1.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: .75rem 1.1rem;
+        border-radius: .7rem;
+        color: #fff;
+        background: #24458f;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      a:hover { background: #19346f; }
+      a:focus-visible { outline: .2rem solid #f0b429; outline-offset: .2rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">404 · 경로 확인</p>
+      <h1>페이지를 찾을 수 없습니다</h1>
+      <p>주소가 바뀌었거나 존재하지 않는 연수 자료입니다. 시작 화면으로 돌아가 오늘 운영 경로를 다시 선택해 주세요.</p>
+      <a id="home-link" href="./index.html">연수 시작 화면으로 이동</a>
+    </main>
+    <script>
+      (function () {
+        var projectName = "senschool-google-edu-plus";
+        var segments = window.location.pathname.split("/").filter(Boolean);
+        var projectIndex = segments.indexOf(projectName);
+        var homeLink = document.getElementById("home-link");
+
+        if (projectIndex >= 0) {
+          homeLink.href = window.location.origin + "/" + segments.slice(0, projectIndex + 1).join("/") + "/";
+        }
+      }());
+    </script>
+  </body>
+</html>

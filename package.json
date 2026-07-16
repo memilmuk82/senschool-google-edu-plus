@@ -1,0 +1,22 @@
+{
+  "name": "senschool-google-edu-plus-training",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Google Education Plus와 SEN GPT를 활용한 수업 설계 50분 교사 연수용 정적 웹사이트",
+  "scripts": {
+    "build:qr": "node ./scripts/generate-qr.mjs",
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/app.css --watch",
+    "check:js": "node --check ./assets/js/content-data.js && node --check ./assets/js/app.js",
+    "check:static": "node ./scripts/check-static.mjs",
+    "check": "npm run check:js && npm run check:static",
+    "build": "npm run build:qr && npm run build:css && npm run check"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "qrcode": "1.5.4",
+    "tailwindcss": "3.4.17"
+  }
+}

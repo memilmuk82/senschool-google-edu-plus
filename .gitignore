@@ -1,0 +1,33 @@
+# Dependencies and generated development caches
+node_modules/
+.cache/
+.work/
+__pycache__/
+*.py[cod]
+
+# Source materials may contain personal or confidential information.
+# Keep them local unless every file has been reviewed and explicitly approved.
+tmp/
+
+# Temporary extraction directories
+.extract-tmp/
+**/.extract-tmp/
+*.zip.extracted/
+*.zip.unpacked/
+*_extracted/
+*_unpacked/
+
+# Logs and local tool output
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor and operating-system files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~

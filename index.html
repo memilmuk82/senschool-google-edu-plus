@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f7fc">
+    <meta name="description" content="일반고 교사를 위한 Google Education Plus와 SEN GPT 50분 실습형 연수 교안">
+    <title>Google Education Plus와 SEN GPT를 활용한 수업 설계</title>
+    <link rel="stylesheet" href="./assets/css/app.css">
+    <script src="./assets/js/content-data.js" defer></script>
+    <script src="./assets/js/app.js" defer></script>
+  </head>
+  <body class="bg-slate-50 text-ink antialiased">
+    <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+    <header class="site-header" data-print-hidden>
+      <div class="site-header__inner">
+        <a class="brand" href="#access-guide" aria-label="교사 연수 안내 처음으로">
+          <svg class="brand__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="M3.5 5.5A2.5 2.5 0 0 1 6 3h4.2c.7 0 1.3.3 1.8.8.5-.5 1.1-.8 1.8-.8H18a2.5 2.5 0 0 1 2.5 2.5V19c-2.3-.7-4.4-.7-6.4-.2-.8.2-1.5.6-2.1 1.2-.6-.6-1.3-1-2.1-1.2-2-.5-4.1-.5-6.4.2V5.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M12 4v16" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span>교사 연수 안내</span>
+        </a>
+
+        <nav class="top-nav" aria-label="주요 섹션">
+          <a href="#access-guide" data-nav-link>접속 안내</a>
+          <a href="#cover" data-nav-link>연수 표지</a>
+          <a href="#instructor" data-nav-link>강사 소개</a>
+          <a href="#timeline" data-nav-link>진행표</a>
+          <a href="#classroom-gemini" data-nav-link>핵심 실습</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="mode-switch" aria-label="보기 모드">
+            <button class="mode-button" type="button" data-mode="practice" aria-pressed="true">실습</button>
+            <button class="mode-button" type="button" data-mode="presentation" aria-pressed="false">발표</button>
+          </div>
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu">
+            <span class="sr-only">전체 목차 열기</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="모바일 전체 목차" hidden>
+        <a href="#access-guide">접속 안내</a>
+        <a href="#cover">연수 표지</a>
+        <a href="#instructor">강사 소개</a>
+        <a href="#goals">연수 목표</a>
+        <a href="#preflight">시작 전 확인</a>
+        <a href="#timeline">50분 진행표</a>
+        <a href="#feature-map">기능 지도</a>
+        <a href="#classroom-gemini">Classroom Gemini</a>
+        <a href="#google-forms">Google Forms</a>
+        <a href="#classroom-gems">Classroom Gems</a>
+        <a href="#sen-gpt">SEN GPT</a>
+        <a href="#troubleshooting">문제 해결</a>
+        <a href="#finish">마무리</a>
+      </nav>
+    </header>
+
+    <aside class="section-rail" aria-label="본문 목차" data-print-hidden>
+      <a href="#goals" data-nav-link><span>01</span>목표·경로</a>
+      <a href="#preflight" data-nav-link><span>02</span>시작 전 확인</a>
+      <a href="#timeline" data-nav-link><span>03</span>진행표</a>
+      <a href="#feature-map" data-nav-link><span>04</span>기능 지도</a>
+      <a href="#classroom-gemini" data-nav-link><span>05</span>Classroom</a>
+      <a href="#google-forms" data-nav-link><span>06</span>Forms</a>
+      <a href="#classroom-gems" data-nav-link><span>07</span>Gems</a>
+      <a href="#sen-gpt" data-nav-link><span>08</span>SEN GPT</a>
+      <a href="#troubleshooting" data-nav-link><span>09</span>문제 해결</a>
+      <a href="#finish" data-nav-link><span>10</span>마무리</a>
+    </aside>
+
+    <main id="main-content">
+      <section id="access-guide" class="opening-page opening-page--tint tracked-section" aria-labelledby="access-guide-title">
+        <div class="opening-page__inner">
+          <h1 id="access-guide-title" class="opening-heading">연수 시작 전 확인</h1>
+          <div id="access-guide-content" class="access-layout" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="cover" class="opening-page opening-page--white tracked-section" aria-labelledby="cover-title">
+        <div class="cover-layout">
+          <div class="cover-copy">
+            <h2 id="cover-title">Google Education Plus와<br>SEN GPT를 활용한 수업 설계</h2>
+            <div class="cover-facts" aria-label="연수 정보">
+              <span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M8 20v-2a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v2M13 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 11a3 3 0 1 0 0-6m0 10a4 4 0 0 0-4 4v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                일반고 교사 대상
+              </span>
+              <span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                실제 운영 50분
+              </span>
+            </div>
+            <p class="cover-summary">강사는 설명을 줄이고, 참가자는 화면을 따라 직접 만듭니다. 메뉴가 다르면 즉시 대체 경로로 이동합니다.</p>
+          </div>
+          <div class="cover-route-visual" aria-label="오늘의 세 단계">
+            <div><strong>1</strong><span>계정 확인</span></div>
+            <div><strong>2</strong><span>수업 초안</span></div>
+            <div><strong>3</strong><span>검토·수정</span></div>
+          </div>
+        </div>
+        <nav class="page-turn" aria-label="표지 페이지 이동">
+          <a href="#access-guide">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><small>이전</small>접속 안내</span>
+          </a>
+          <a href="#instructor">
+            <span><small>다음</small>강사 소개</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </nav>
+      </section>
+
+      <section id="instructor" class="opening-page opening-page--tint tracked-section" aria-labelledby="instructor-title">
+        <div id="instructor-content" class="opening-page__inner"></div>
+      </section>
+
+      <section id="goals" class="content-section content-section--white tracked-section" aria-labelledby="goals-title">
+        <div class="section-shell">
+          <header class="section-heading section-heading--split">
+            <div>
+              <p class="section-number" aria-hidden="true">01</p>
+              <h2 id="goals-title">오늘 목표와 운영 경로</h2>
+              <p>같은 출발점에서 시작하고, Forms 메뉴가 보이는지에 따라 두 갈래로 진행합니다.</p>
+            </div>
+            <button class="secondary-button" type="button" id="reset-progress-button">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 4v6h6M20 20v-6h-6M5.5 15a7.5 7.5 0 0 0 12.6 2.8L20 14M4 10l1.9-3.8A7.5 7.5 0 0 1 18.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              전체 진행 상태 초기화
+            </button>
+          </header>
+
+          <div id="goals-list" class="goal-rail"></div>
+
+          <div class="route-picker" aria-labelledby="route-picker-title">
+            <div class="route-picker__copy">
+              <h3 id="route-picker-title">오늘 운영 경로 선택</h3>
+              <p>선택은 이 브라우저에 저장됩니다. 메뉴 확인 후 언제든 바꿀 수 있습니다.</p>
+            </div>
+            <div class="route-options" role="radiogroup" aria-label="운영 경로">
+              <button type="button" class="route-option" data-route="A" role="radio" aria-checked="true">
+                <span>경로 A</span>
+                <strong>Google Forms 사용 가능</strong>
+              </button>
+              <button type="button" class="route-option" data-route="B" role="radio" aria-checked="false">
+                <span>경로 B</span>
+                <strong>Google Forms 메뉴 없음</strong>
+              </button>
+            </div>
+            <p class="route-recommendation"><strong>추천 이동 순서</strong><span id="route-recommendation"></span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="preflight" class="content-section content-section--tint tracked-section" aria-labelledby="preflight-title">
+        <div class="section-shell">
+          <header class="section-heading">
+            <p class="section-number" aria-hidden="true">02</p>
+            <h2 id="preflight-title">시작 전 확인</h2>
+            <p>개인 Gmail이 아니라 <strong>senedu.kr 학교 계정</strong>인지 먼저 확인합니다.</p>
+          </header>
+
+          <div class="check-band" aria-label="시작 전 체크리스트">
+            <label><input type="checkbox" data-progress-id="preflight-school-account"><span><strong>senedu.kr 계정</strong>학교 계정으로 로그인됨</span></label>
+            <label><input type="checkbox" data-progress-id="preflight-classroom-role"><span><strong>교사 권한</strong>담당 클래스에 교사로 접근</span></label>
+            <label><input type="checkbox" data-progress-id="preflight-drive"><span><strong>Drive 권한</strong>파일 생성·공유 가능</span></label>
+            <label><input type="checkbox" data-progress-id="preflight-forms"><span><strong>Forms 메뉴</strong>보이면 A, 없으면 B</span></label>
+          </div>
+
+          <article class="practice-block">
+            <div class="practice-block__title">
+              <span class="status-badge status-badge--practice">✓ 직접 확인</span>
+              <h3>SEN스쿨 로그인과 계정 선택</h3>
+            </div>
+            <dl class="task-facts">
+              <div><dt>언제</dt><dd>연수 시작 직후, 메뉴가 다르게 보일 때</dd></div>
+              <div><dt>시작</dt><dd>SEN스쿨 로그인 화면 또는 Google 계정 선택</dd></div>
+              <div><dt>클릭</dt><dd>학교 계정 → Classroom → 담당 클래스</dd></div>
+              <div><dt>정상 결과</dt><dd>담당 클래스 카드와 교사 메뉴가 보임</dd></div>
+              <div><dt>실패하면</dt><dd>프로필 아이콘에서 계정 주소 확인 후 새 시크릿 창 사용</dd></div>
+              <div><dt>건너뛰기</dt><dd><strong>가능</strong> — 옆 참가자 화면으로 흐름만 확인</dd></div>
+            </dl>
+
+            <div class="simulator" data-simulator tabindex="0" aria-label="로그인과 Classroom 진입 교육용 모사 화면">
+              <div class="simulator__topline">
+                <div><span class="simulator__eyebrow">따라 보기</span><strong data-step-label>1 / 3</strong></div>
+                <button type="button" class="text-button" data-sim-reset>처음부터 다시 보기</button>
+              </div>
+              <div class="simulator__stage">
+                <div class="sim-step" data-step data-step-title="SEN스쿨 로그인">
+                  <div class="mock-window mock-login">
+                    <div class="mock-mark" aria-hidden="true">S</div>
+                    <h4>SEN스쿨</h4>
+                    <p>학교 계정으로 교육 서비스를 시작합니다.</p>
+                    <button type="button" class="mock-target">SEN 계정으로 로그인</button>
+                  </div>
+                  <p class="step-tip"><strong>클릭:</strong> ‘SEN 계정으로 로그인’을 선택합니다.</p>
+                </div>
+                <div class="sim-step" data-step data-step-title="Google 계정 선택" hidden>
+                  <div class="mock-window mock-account-list">
+                    <h4>계정 선택</h4>
+                    <button type="button" class="mock-account mock-target"><span aria-hidden="true">학</span><span><strong>학교 계정</strong><small>teacher@senedu.kr</small></span></button>
+                    <button type="button" class="mock-account"><span aria-hidden="true">개</span><span><strong>개인 계정</strong><small>개인 Gmail은 오늘 사용하지 않음</small></span></button>
+                  </div>
+                  <p class="step-tip"><strong>확인:</strong> 주소가 <code>@senedu.kr</code>로 끝나는지 봅니다.</p>
+                </div>
+                <div class="sim-step" data-step data-step-title="Google Classroom 진입" hidden>
+                  <div class="mock-window mock-classroom">
+                    <div class="mock-toolbar"><strong>Classroom</strong><span>teacher@senedu.kr</span></div>
+                    <div class="mock-class-grid"><button type="button" class="mock-class mock-target"><span>정보</span><strong>1학년 수업 예시</strong><small>교사</small></button><div class="mock-class"><span>담당</span><strong>연수용 빈 클래스</strong><small>교사</small></div></div>
+                  </div>
+                  <p class="step-tip"><strong>정상:</strong> 담당 클래스 카드와 ‘교사’ 권한이 보입니다.</p>
+                </div>
+              </div>
+              <p class="reconstruction-note">교육용 재구성 화면입니다. 실제 화면은 계정, 권한 및 서비스 업데이트에 따라 다를 수 있습니다.</p>
+              <div class="simulator__controls">
+                <button type="button" class="secondary-button" data-sim-prev>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2"/></svg>이전 단계
+                </button>
+                <span data-step-title-live aria-live="polite">SEN스쿨 로그인</span>
+                <button type="button" class="primary-button" data-sim-next>다음 단계<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2"/></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="timeline" class="content-section content-section--white tracked-section" aria-labelledby="timeline-title">
+        <div class="section-shell">
+          <header class="section-heading section-heading--split">
+            <div>
+              <p class="section-number" aria-hidden="true">03</p>
+              <h2 id="timeline-title">50분 진행표</h2>
+              <p><span id="timeline-route-label">경로 A</span> 기준입니다. 체크하면 다음 구간이 자동으로 강조됩니다.</p>
+            </div>
+            <a class="secondary-button" href="#classroom-gemini">첫 핵심 실습으로 이동</a>
+          </header>
+          <ol id="timeline-list" class="timeline-list"></ol>
+        </div>
+      </section>
+
+      <section id="feature-map" class="content-section content-section--tint tracked-section" aria-labelledby="feature-map-title">
+        <div class="section-shell">
+          <header class="section-heading">
+            <p class="section-number" aria-hidden="true">04</p>
+            <h2 id="feature-map-title">Education Plus 기능 지도</h2>
+            <p>실습·시연·소개를 구분합니다. Classroom Gemini는 현재 공식 문서상 Education 모든 버전에서 제공되며, 실제 메뉴는 계정 설정에 따라 다를 수 있습니다.</p>
+          </header>
+          <div class="legend" aria-label="상태 배지 범례">
+            <span class="status-badge status-badge--practice">✓ 직접 실습</span>
+            <span class="status-badge status-badge--demo">▶ 강사 시연</span>
+            <span class="status-badge status-badge--intro">ⓘ 기능 소개</span>
+            <span class="status-badge status-badge--partial">◐ 일부 한국어 지원</span>
+            <span class="status-badge status-badge--check">? 계정 확인 필요</span>
+          </div>
+          <div id="feature-groups" class="feature-groups"></div>
+          <details class="excluded-panel practice-detail">
+            <summary>오늘 연수에서 제외한 기능 보기</summary>
+            <div id="excluded-features" class="excluded-list"></div>
+          </details>
+        </div>
+      </section>
+
+      <section id="classroom-gemini" class="content-section content-section--white tracked-section" aria-labelledby="classroom-gemini-title">
+        <div class="section-shell">
+          <header class="section-heading section-heading--split">
+            <div>
+              <p class="section-number" aria-hidden="true">05</p>
+              <h2 id="classroom-gemini-title">Google 클래스룸의 Gemini</h2>
+              <p>공통 핵심 실습: <strong>내 교과 1차시 수업 계획 초안 만들기</strong></p>
+            </div>
+            <span class="status-badge status-badge--practice" data-route-practice="both">✓ 오늘 직접 해보기</span>
+          </header>
+
+          <article class="practice-block practice-block--accent">
+            <dl class="task-facts">
+              <div><dt>언제</dt><dd>새 단원이나 1차시 흐름을 빠르게 잡을 때</dd></div>
+              <div><dt>시작</dt><dd>Classroom 웹 → Gemini 도구</dd></div>
+              <div><dt>클릭</dt><dd>‘수업 계획 개요 작성’ → 항목 입력 → 생성</dd></div>
+              <div><dt>정상 결과</dt><dd>목표·도입·활동·평가가 포함된 편집 가능한 초안</dd></div>
+              <div><dt>실패하면</dt><dd>교사 역할·18세 이상·관리자 허용 확인 후 SEN GPT로 이동</dd></div>
+              <div><dt>건너뛰기</dt><dd><strong>가능</strong> — 입력문만 복사해 두고 결과 화면 관찰</dd></div>
+            </dl>
+
+            <div class="prompt-panel">
+              <div class="prompt-panel__header"><div><span>복사해서 쓸 입력문</span><strong>교과 공통 양식의 기본 예시</strong></div><button type="button" class="copy-button" data-copy-source="classroom-plan-prompt">입력문 복사</button></div>
+              <pre id="classroom-plan-prompt" tabindex="0"></pre>
+            </div>
+
+            <div class="simulator" data-simulator tabindex="0" aria-label="Classroom Gemini 수업 계획 생성 교육용 모사 화면">
+              <div class="simulator__topline"><div><span class="simulator__eyebrow">클릭 순서</span><strong data-step-label>1 / 4</strong></div><button type="button" class="text-button" data-sim-reset>처음부터 다시 보기</button></div>
+              <div class="simulator__stage">
+                <div class="sim-step" data-step data-step-title="Classroom에서 Gemini 열기">
+                  <div class="mock-window mock-classroom-ai"><div class="mock-toolbar"><strong>Google 클래스룸</strong><span>수업 · 캘린더 · 설정</span></div><div class="mock-side-nav"><span>수업</span><button type="button" class="mock-target">✦ Gemini</button><span>보관처리된 수업</span></div><div class="mock-content"><h4>수업 자료를 더 빠르게 준비하세요</h4><p>교사 계정에서 Gemini 도구 페이지를 엽니다.</p></div></div>
+                  <p class="step-tip"><strong>클릭:</strong> 클래스룸 왼쪽 메뉴의 ‘Gemini’를 엽니다.</p>
+                </div>
+                <div class="sim-step" data-step data-step-title="도구 선택" hidden>
+                  <div class="mock-window mock-tool-grid"><h4>무엇을 만들까요?</h4><button type="button" class="mock-tool mock-target"><span>문서</span><strong>수업 계획 개요 작성</strong><small>목표, 활동, 평가 흐름 만들기</small></button><div class="mock-tool"><span>질문</span><strong>퀴즈 생성</strong><small>확인 문항 초안</small></div><div class="mock-tool"><span>전구</span><strong>일반적인 오해 바로잡기</strong><small>예상 오개념 살펴보기</small></div></div>
+                  <p class="step-tip"><strong>클릭:</strong> ‘수업 계획 개요 작성’을 선택합니다.</p>
+                </div>
+                <div class="sim-step" data-step data-step-title="수업 정보 입력" hidden>
+                  <div class="mock-window mock-form"><div class="mock-form__header"><h4>수업 계획 개요 작성</h4><span>초안 생성</span></div><label>학년<input value="고등학교 1학년" readonly></label><label>수업 주제<input value="생성형 AI의 결과를 검증해야 하는 이유" readonly></label><label>학생 수준<textarea readonly>초급과 중급이 섞여 있음</textarea></label><button type="button" class="mock-target">생성</button></div>
+                  <p class="step-tip"><strong>붙여넣기:</strong> 위 입력문을 항목에 맞게 넣고 ‘생성’을 선택합니다.</p>
+                </div>
+                <div class="sim-step" data-step data-step-title="결과 검토" hidden>
+                  <div class="mock-window mock-result"><div class="mock-result__doc"><span>수업 계획 초안</span><h4>AI 결과를 왜 검증해야 할까?</h4><ol><li><strong>도입 7분</strong> 두 답변 비교</li><li><strong>활동 28분</strong> 사실·추론·확인 필요 주장 분류</li><li><strong>정리 10분</strong> 근거 공유</li><li><strong>형성평가 5분</strong> 검증 순서 쓰기</li></ol></div><aside><strong>교사 검토</strong><label><input type="checkbox">시간 합계</label><label><input type="checkbox">학생 활동</label><label><input type="checkbox">목표-평가 연결</label></aside></div>
+                  <p class="step-tip"><strong>정상:</strong> 생성된 초안을 그대로 배포하지 말고 오른쪽 기준으로 확인합니다.</p>
+                </div>
+              </div>
+              <p class="reconstruction-note">교육용 재구성 화면입니다. 실제 화면은 계정, 권한 및 서비스 업데이트에 따라 다를 수 있습니다.</p>
+              <div class="simulator__controls"><button type="button" class="secondary-button" data-sim-prev><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>이전 단계</button><span data-step-title-live aria-live="polite">Classroom에서 Gemini 열기</span><button type="button" class="primary-button" data-sim-next>다음 단계<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+            </div>
+
+            <div class="review-panel">
+              <h3>생성 결과 확인 체크리스트</h3>
+              <div class="review-checks">
+                <label><input type="checkbox" data-progress-id="classroom-realistic-time">수업 시간이 현실적인가</label>
+                <label><input type="checkbox" data-progress-id="classroom-student-activity">학생 활동이 포함되어 있는가</label>
+                <label><input type="checkbox" data-progress-id="classroom-standards">교사가 제공하지 않은 성취기준을 임의로 만들지 않았는가</label>
+                <label><input type="checkbox" data-progress-id="classroom-assessment">형성평가가 학습 목표와 연결되는가</label>
+                <label><input type="checkbox" data-progress-id="classroom-level">일반고 학생 수준에 적절한가</label>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="google-forms" class="content-section content-section--tint tracked-section" aria-labelledby="google-forms-title">
+        <div class="section-shell">
+          <header class="section-heading section-heading--split"><div><p class="section-number" aria-hidden="true">06A</p><h2 id="google-forms-title">Google Forms 조건부 실습</h2><p>새 양식에서 ‘양식 작성 도우미’가 보일 때만 진행합니다.</p></div><span class="status-badge status-badge--check" id="forms-route-badge">? 메뉴 사전 확인</span></header>
+
+          <div class="route-notice route-notice--skip" data-route-visible="B" hidden>
+            <strong>현재 경로 B입니다.</strong><span>Forms 해결에 2분 이상 쓰지 말고 <a href="#sen-agent-practice">SEN GPT 나만의 에이전트 실습</a>으로 이동하세요.</span>
+          </div>
+
+          <article class="practice-block">
+            <dl class="task-facts">
+              <div><dt>언제</dt><dd>수업 직후 익명 출구표·자기평가·의견 조사를 만들 때</dd></div>
+              <div><dt>시작</dt><dd>forms.google.com → 새 양식(데스크톱)</dd></div>
+              <div><dt>클릭</dt><dd>‘양식 작성 도우미’ → 입력문 붙여넣기 → 삽입</dd></div>
+              <div><dt>정상 결과</dt><dd>객관식 3·척도 1·서술형 1문항의 일반 양식 초안</dd></div>
+              <div><dt>실패하면</dt><dd>새 양식·학교 계정·Plus 할당·관리자 설정 확인</dd></div>
+              <div><dt>건너뛰기</dt><dd><strong>필수</strong> — 2분 넘으면 즉시 경로 B로 전환</dd></div>
+            </dl>
+            <div class="prompt-panel"><div class="prompt-panel__header"><div><span>복사해서 쓸 입력문</span><strong>개인정보를 묻지 않는 출구표</strong></div><button type="button" class="copy-button" data-copy-source="forms-prompt">입력문 복사</button></div><pre id="forms-prompt" tabindex="0"></pre></div>
+
+            <div class="simulator" data-simulator tabindex="0" aria-label="Google Forms 양식 작성 도우미 교육용 모사 화면">
+              <div class="simulator__topline"><div><span class="simulator__eyebrow">메뉴 확인</span><strong data-step-label>1 / 2</strong></div><button type="button" class="text-button" data-sim-reset>처음부터 다시 보기</button></div>
+              <div class="simulator__stage">
+                <div class="sim-step" data-step data-step-title="양식 작성 도우미 열기"><div class="mock-window mock-forms"><div class="mock-forms__bar"><strong>제목 없는 양식</strong><span>질문 · 응답 · 설정</span></div><div class="mock-forms__body"><button type="button" class="mock-target">✦ 양식 작성 도우미</button><div class="mock-question"><span>질문</span><strong>제목 없는 질문</strong></div></div></div><p class="step-tip"><strong>클릭:</strong> 새 양식의 ‘양식 작성 도우미’를 선택합니다.</p></div>
+                <div class="sim-step" data-step data-step-title="생성된 출구표 확인" hidden><div class="mock-window mock-forms mock-forms--result"><div class="mock-forms__bar"><strong>오늘 수업 출구표</strong><span>5개 질문</span></div><div class="mock-question"><span>객관식</span><strong>오늘 배운 핵심 개념을 고르세요.</strong></div><div class="mock-question"><span>선형 배율</span><strong>현재 이해도를 1~5로 표시하세요.</strong></div><div class="mock-question"><span>장문형</span><strong>다음 시간에 더 도움이 필요한 부분은 무엇인가요?</strong></div></div><p class="step-tip"><strong>정상:</strong> 문항 유형과 개인정보 요구 여부를 확인하고 수정합니다.</p></div>
+              </div>
+              <p class="reconstruction-note">교육용 재구성 화면입니다. 실제 화면은 계정, 권한 및 서비스 업데이트에 따라 다를 수 있습니다.</p>
+              <div class="simulator__controls"><button type="button" class="secondary-button" data-sim-prev><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>이전 단계</button><span data-step-title-live aria-live="polite">양식 작성 도우미 열기</span><button type="button" class="primary-button" data-sim-next>다음 단계<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+            </div>
+            <div class="fallback-actions"><strong>버튼이 없나요?</strong><ol><li>새 양식인지 확인</li><li>학교 계정인지 확인</li><li>Education Plus 할당 여부 확인</li><li>관리자 설정·단계적 출시 상태 확인</li></ol><button type="button" class="primary-button" data-switch-route="B">경로 B로 전환하고 SEN GPT로 이동</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="classroom-gems" class="content-section content-section--white tracked-section" aria-labelledby="classroom-gems-title">
+        <div class="section-shell">
+          <header class="section-heading section-heading--split"><div><p class="section-number" aria-hidden="true">07</p><h2 id="classroom-gems-title">Classroom Gems</h2><p>Gem은 특정 수업 목적과 자료를 반영한 맞춤형 Gemini입니다. 오늘은 길게 만들기보다 흐름을 시연합니다.</p></div><span class="status-badge status-badge--demo">▶ 강사 시연</span></header>
+          <article class="practice-block">
+            <dl class="task-facts">
+              <div><dt>언제</dt><dd>학생이 안내문·루브릭 기준으로 자기 초안을 점검할 때</dd></div>
+              <div><dt>시작</dt><dd>① 수업 과제 → 만들기 → Gem ② 과제/자료 → 첨부 → Gem</dd></div>
+              <div><dt>클릭</dt><dd>템플릿 → 이름·지침 → 지식 파일 → 미리보기 → 첨부</dd></div>
+              <div><dt>정상 결과</dt><dd>학생 화면에서 소스에 근거해 다음 수정 행동을 안내</dd></div>
+              <div><dt>실패하면</dt><dd>Gem 공유 설정과 학생의 원본 파일 권한 확인</dd></div>
+              <div><dt>건너뛰기</dt><dd><strong>가능</strong> — 완성된 시연 화면만 관찰</dd></div>
+            </dl>
+            <div class="gem-principles"><h3>추천 사례 · 수행평가 자기점검 코치</h3><ul><li>점수나 등급을 확정하지 않음</li><li>첨부된 안내문과 루브릭을 기준으로 함</li><li>학생 초안에서 확인되는 근거를 제시</li><li>근거가 없으면 추측하지 않음</li><li>학생 답을 대신 완성하지 않음</li><li>다음 수정 행동을 구체적으로 제안</li></ul><p>실제 학생 개인정보와 세특 자료는 사용하지 않습니다.</p></div>
+            <div class="simulator" data-simulator tabindex="0" aria-label="Classroom Gem 만들기와 첨부 교육용 모사 화면">
+              <div class="simulator__topline"><div><span class="simulator__eyebrow">강사 시연</span><strong data-step-label>1 / 3</strong></div><button type="button" class="text-button" data-sim-reset>처음부터 다시 보기</button></div>
+              <div class="simulator__stage">
+                <div class="sim-step" data-step data-step-title="Classroom에 Gem 첨부"><div class="mock-window mock-attachment"><div class="mock-toolbar"><strong>수행평가 안내</strong><span>과제 만들기</span></div><button type="button" class="mock-target">＋ 첨부</button><div class="mock-attachment-menu"><span>Drive</span><span>YouTube</span><strong>✦ Gem</strong><span>링크</span></div></div><p class="step-tip"><strong>두 경로:</strong> 학급 수준 ‘만들기 → Gem’ 또는 특정 과제의 ‘첨부 → Gem’.</p></div>
+                <div class="sim-step" data-step data-step-title="Gem 설정" hidden><div class="mock-window mock-gem-builder"><div><label>이름<input value="수행평가 자기점검 코치" readonly></label><label>지침<textarea readonly>루브릭과 학생 초안의 근거를 비교하고, 다음 수정 행동을 안내합니다.</textarea></label><label>지식 파일<button type="button">＋ 안내문·루브릭 추가</button></label></div><aside><strong>템플릿</strong><button type="button" class="mock-target">학습 도우미</button><span>퀴즈</span><span>브레인스토밍</span></aside></div><p class="step-tip"><strong>확인:</strong> 이름·지침·지식 파일의 학생 공개 범위를 살핍니다.</p></div>
+                <div class="sim-step" data-step data-step-title="학생 미리보기" hidden><div class="mock-window mock-chat"><div class="mock-chat__header"><strong>수행평가 자기점검 코치</strong><span>학생 미리보기</span></div><div class="mock-message mock-message--user">내 초안이 평가 기준에 맞는지 알려 줘.</div><div class="mock-message mock-message--ai"><strong>안내문 근거</strong><p>비교 기준 2개는 제시되었지만, 두 번째 판단의 근거 문장이 보이지 않습니다.</p><strong>다음 행동</strong><p>자료 B에서 판단 근거가 되는 문장을 한 줄 인용해 보세요.</p></div></div><p class="step-tip"><strong>정상:</strong> 대신 완성하지 않고 소스 근거와 다음 행동을 안내합니다.</p></div>
+              </div>
+              <p class="reconstruction-note">교육용 재구성 화면입니다. 실제 화면은 계정, 권한 및 서비스 업데이트에 따라 다를 수 있습니다.</p>
+              <div class="simulator__controls"><button type="button" class="secondary-button" data-sim-prev><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>이전 단계</button><span data-step-title-live aria-live="polite">Classroom에 Gem 첨부</span><button type="button" class="primary-button" data-sim-next>다음 단계<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="edu-plus-more" class="content-section content-section--tint tracked-section" aria-labelledby="edu-plus-more-title">
+        <div class="section-shell">
+          <header class="section-heading"><p class="section-number" aria-hidden="true">08</p><h2 id="edu-plus-more-title">Education Plus 기타 기능</h2><p>5분 안에 위치와 용도만 확인합니다. 실습 시간을 침범하지 않습니다.</p></header>
+          <div class="quick-feature-list">
+            <article><span class="status-badge status-badge--intro">ⓘ 기능 소개</span><h3>YouTube 양방향 질문</h3><p>미리 만든 활동에서 동영상 중간 질문과 학생 경험을 확인합니다.</p></article>
+            <article><span class="status-badge status-badge--intro">ⓘ 기능 소개</span><h3>연습 세트</h3><p>반복 연습, 자동 채점, 학습 도움을 제공하는 양방향 과제입니다.</p></article>
+            <article><span class="status-badge status-badge--intro">ⓘ 기능 소개</span><h3>원본성 보고서</h3><p>인터넷·도서·학교 저장소와의 <strong>텍스트 일치</strong>를 확인합니다. AI 탐지가 아닙니다.</p></article>
+            <article><span class="status-badge status-badge--intro">ⓘ 기능 소개</span><h3>Classroom Add-ons</h3><p>관리자 설치·제3자 로그인·별도 구독 가능성을 먼저 확인합니다.</p></article>
+            <article><span class="status-badge status-badge--partial">◐ 일부 한국어</span><h3>Docs · Slides</h3><p>세부 기능별 지원 언어가 다르므로 대표 사례만 소개합니다.</p></article>
+            <article><span class="status-badge status-badge--check">? 계정 확인</span><h3>Google Vids</h3><p>일부 기능은 한국어를 지원하지만 실제 계정 제공 여부를 확인해야 합니다.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="sen-gpt" class="content-section content-section--white tracked-section" aria-labelledby="sen-gpt-title">
+        <div class="section-shell">
+          <header class="section-heading"><p class="section-number" aria-hidden="true">09</p><h2 id="sen-gpt-title">SEN GPT 기능 지도</h2><p>대화 기능을 나열하기보다, 오늘 다시 쓸 수 있는 <strong>나만의 에이전트</strong>를 중심에 둡니다.</p></header>
+          <div class="sen-map"><div class="sen-map__minor"><article><h3>SEN GPT 메인</h3><p>일반 대화와 자료 초안 작성</p></article><article><h3>기타 기능</h3><p>계정에서 보이는 도구를 짧게 확인</p></article></div><article class="sen-map__focus"><span class="status-badge status-badge--practice" id="sen-agent-route-badge">✓ 경로 B 직접 실습</span><h3>나만의 에이전트</h3><p>교과·학년·수업 시간에 맞춘 반복 가능한 수업 설계 도우미를 저장합니다.</p><a class="primary-button" href="#sen-agent-practice">실습 시작</a></article><article class="sen-map__schedule"><span class="status-badge status-badge--optional">＋ 선택 활동</span><h3>예약 기능</h3><p>정해진 시간에 지정된 AI 작업을 실행합니다.</p></article></div>
+
+          <article id="sen-agent-practice" class="practice-block practice-block--sen">
+            <div class="practice-block__title"><span class="status-badge status-badge--practice" data-route-practice="B">✓ 경로 B 직접 실습</span><h3>내 교과 수업 설계 도우미 만들기</h3></div>
+            <dl class="task-facts">
+              <div><dt>언제</dt><dd>같은 형식의 수업 초안을 교과·주제만 바꿔 반복 생성할 때</dd></div>
+              <div><dt>시작</dt><dd>SEN GPT → 나만의 에이전트 → 새 에이전트</dd></div>
+              <div><dt>클릭</dt><dd>이름·설명·지침 입력 → 저장 → 시험 실행 → 수정</dd></div>
+              <div><dt>정상 결과</dt><dd>6개 항목의 실행 가능한 수업 초안과 검토 가능한 답변</dd></div>
+              <div><dt>실패하면</dt><dd>지침을 짧은 항목으로 나누고 저장 후 새 대화에서 다시 시험</dd></div>
+              <div><dt>건너뛰기</dt><dd><strong>가능</strong> — 지침을 복사해 두고 완성 예시 확인</dd></div>
+            </dl>
+            <div class="prompt-grid">
+              <div class="prompt-panel prompt-panel--large"><div class="prompt-panel__header"><div><span>에이전트 지침</span><strong>수업 설계 도우미의 작동 원칙</strong></div><button type="button" class="copy-button" data-copy-source="sen-agent-instruction">지침 복사</button></div><pre id="sen-agent-instruction" tabindex="0"></pre></div>
+              <div><div class="prompt-panel"><div class="prompt-panel__header"><div><span>시험 입력</span><strong>첫 실행용 양식</strong></div><button type="button" class="copy-button" data-copy-source="sen-agent-test">시험 입력 복사</button></div><pre id="sen-agent-test" tabindex="0"></pre></div><div class="prompt-panel"><div class="prompt-panel__header"><div><span>수정 요청</span><strong>학생 활동 중심으로 바꾸기</strong></div><button type="button" class="copy-button" data-copy-source="sen-agent-revision">수정 요청 복사</button></div><pre id="sen-agent-revision" tabindex="0"></pre></div></div>
+            </div>
+            <div class="simulator" data-simulator tabindex="0" aria-label="SEN GPT 나만의 에이전트 교육용 모사 화면">
+              <div class="simulator__topline"><div><span class="simulator__eyebrow">직접 만들기</span><strong data-step-label>1 / 2</strong></div><button type="button" class="text-button" data-sim-reset>처음부터 다시 보기</button></div>
+              <div class="simulator__stage">
+                <div class="sim-step" data-step data-step-title="에이전트 만들기"><div class="mock-window mock-agent-builder"><div class="mock-agent-nav"><strong>SEN GPT</strong><button type="button" class="mock-target">＋ 나만의 에이전트</button><span>내 에이전트</span><span>예약</span></div><div class="mock-agent-form"><label>이름<input value="내 교과 수업 설계 도우미" readonly></label><label>설명<input value="일반고 1차시 수업 초안을 만드는 도우미" readonly></label><label>지침<textarea readonly>학습 목표, 도입 질문, 학생 활동, 오개념, 형성평가, 다음 차시 질문을 작성합니다.</textarea></label><button type="button" class="mock-target">저장</button></div></div><p class="step-tip"><strong>클릭:</strong> 이름·설명·지침을 입력하고 저장합니다.</p></div>
+                <div class="sim-step" data-step data-step-title="시험 실행과 수정" hidden><div class="mock-window mock-chat"><div class="mock-chat__header"><strong>내 교과 수업 설계 도우미</strong><span>시험 실행</span></div><div class="mock-message mock-message--user">교과: 정보 · 학년: 1학년 · 주제: AI 답변 검증 · 50분</div><div class="mock-message mock-message--ai"><ol><li><strong>목표</strong> 사실·추론·확인 필요 주장을 구분한다.</li><li><strong>학생 활동</strong> 두 답변을 근거표로 비교한다.</li><li><strong>형성평가</strong> 검증 절차를 한 문장으로 쓴다.</li></ol></div><div class="mock-revision"><span>수정 요청</span><strong>학생이 직접 자료를 비교하고 판단하는 활동으로 수정해 주세요.</strong></div></div><p class="step-tip"><strong>정상:</strong> 시험 결과를 읽고 한 가지 수정 요청으로 지침을 다듬습니다.</p></div>
+              </div>
+              <p class="reconstruction-note">교육용 재구성 화면입니다. 실제 화면은 계정, 권한 및 서비스 업데이트에 따라 다를 수 있습니다.</p>
+              <div class="simulator__controls"><button type="button" class="secondary-button" data-sim-prev><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>이전 단계</button><span data-step-title-live aria-live="polite">에이전트 만들기</span><button type="button" class="primary-button" data-sim-next>다음 단계<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+            </div>
+            <label class="practice-complete"><input type="checkbox" data-progress-id="sen-agent-complete"><span><strong>실습 완료</strong> 에이전트를 저장하고 한 번 시험했습니다.</span></label>
+          </article>
+        </div>
+      </section>
+
+      <section id="schedule" class="content-section content-section--tint tracked-section" aria-labelledby="schedule-title">
+        <div class="section-shell">
+          <header class="section-heading section-heading--split"><div><p class="section-number" aria-hidden="true">10</p><h2 id="schedule-title">예약 기능</h2><p>알림만 보내는 것이 아니라, 정해진 시간에 지정한 AI 작업을 실행합니다.</p></div><span class="status-badge status-badge--optional">＋ 선택 활동</span></header>
+          <article class="practice-block">
+            <dl class="task-facts">
+              <div><dt>언제</dt><dd>매주 같은 시각에 수업 준비 항목을 점검할 때</dd></div>
+              <div><dt>시작</dt><dd>SEN GPT → 예약 기능</dd></div>
+              <div><dt>클릭</dt><dd>새 예약 → 실행 시각·반복·작업 입력 → 저장</dd></div>
+              <div><dt>정상 결과</dt><dd>다음 실행 시각과 반복 조건이 예약 목록에 표시</dd></div>
+              <div><dt>실패하면</dt><dd>계정 제공 여부와 시간대·반복 조건 확인</dd></div>
+              <div><dt>건너뛰기</dt><dd><strong>가능</strong> — 강사 시연만 보고 나중에 설정</dd></div>
+            </dl>
+            <div class="prompt-panel"><div class="prompt-panel__header"><div><span>예약 입력 예시</span><strong>매주 수업 준비 점검</strong></div><button type="button" class="copy-button" data-copy-source="schedule-prompt">예약문 복사</button></div><pre id="schedule-prompt" tabindex="0"></pre></div>
+            <div class="simulator" data-simulator tabindex="0" aria-label="SEN GPT 예약 설정 교육용 모사 화면">
+              <div class="simulator__topline"><div><span class="simulator__eyebrow">선택 시연</span><strong data-step-label>1 / 2</strong></div><button type="button" class="text-button" data-sim-reset>처음부터 다시 보기</button></div>
+              <div class="simulator__stage">
+                <div class="sim-step" data-step data-step-title="예약 만들기"><div class="mock-window mock-schedule"><div class="mock-agent-nav"><strong>SEN GPT</strong><span>에이전트</span><button type="button" class="mock-target">예약</button></div><div class="mock-schedule-form"><h4>새 예약 작업</h4><label>반복<input value="매주 월요일" readonly></label><label>시간<input value="오전 7:00 · Asia/Seoul" readonly></label><label>실행할 작업<textarea readonly>이번 주 수업 준비 점검 항목을 정리해 주세요.</textarea></label><button type="button" class="mock-target">예약 저장</button></div></div><p class="step-tip"><strong>클릭:</strong> 반복, 시간, 실행할 작업을 확인하고 저장합니다.</p></div>
+                <div class="sim-step" data-step data-step-title="다음 실행 확인" hidden><div class="mock-window mock-schedule-result"><span>활성</span><h4>이번 주 수업 준비 점검</h4><dl><div><dt>반복</dt><dd>매주 월요일 오전 7:00</dd></div><div><dt>다음 실행</dt><dd>7월 20일 월요일 오전 7:00</dd></div><div><dt>작업</dt><dd>진도·이해 여부·어려운 개념·준비물·형성평가 계획 정리</dd></div></dl></div><p class="step-tip"><strong>정상:</strong> 알림 문구가 아니라 실제 실행될 작업과 다음 시각이 보입니다.</p></div>
+              </div>
+              <p class="reconstruction-note">교육용 재구성 화면입니다. 실제 화면은 계정, 권한 및 서비스 업데이트에 따라 다를 수 있습니다.</p>
+              <div class="simulator__controls"><button type="button" class="secondary-button" data-sim-prev><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>이전 단계</button><span data-step-title-live aria-live="polite">예약 만들기</span><button type="button" class="primary-button" data-sim-next>다음 단계<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="troubleshooting" class="content-section content-section--white tracked-section" aria-labelledby="troubleshooting-title">
+        <div class="section-shell">
+          <header class="section-heading"><p class="section-number" aria-hidden="true">11</p><h2 id="troubleshooting-title">문제 해결</h2><p>강사는 이 표를 기준으로 순회합니다. 참가자는 2분 규칙을 지켜 다음 활동으로 이동합니다.</p></header>
+          <div class="troubleshooting-list">
+            <details open><summary>로그인 불가</summary><div><strong>확인</strong><p>브라우저 새로고침 → SEN스쿨 로그인 상태 → 학교 계정 비밀번호 순으로 확인합니다.</p><strong>다음 행동</strong><p>로그인이 계속 막히면 옆 참가자 화면으로 공통 실습을 관찰하고 프롬프트만 복사합니다.</p></div></details>
+            <details><summary>계정 전환 실패</summary><div><strong>확인</strong><p>프로필 아이콘의 이메일 주소를 확인하고, 개인 Gmail이 섞였으면 시크릿 창을 엽니다.</p><strong>다음 행동</strong><p><code>@senedu.kr</code> 계정 하나만 로그인합니다.</p></div></details>
+            <details><summary>Classroom 또는 Gemini 메뉴 없음</summary><div><strong>확인</strong><p>담당 클래스의 교사 권한, 만 18세 이상 설정, 관리자 허용 여부를 확인합니다.</p><strong>다음 행동</strong><p>SEN GPT 나만의 에이전트로 같은 입력을 실행합니다.</p></div></details>
+            <details><summary>Forms 버튼 없음</summary><div><strong>확인</strong><p>새 양식·데스크톱·학교 계정·Education Plus 할당·단계적 출시 상태를 확인합니다.</p><strong>다음 행동</strong><p>2분이 지나면 <button type="button" class="inline-button" data-switch-route="B">경로 B로 전환</button>합니다.</p></div></details>
+            <details><summary>Gem 공유 불가</summary><div><strong>확인</strong><p>교사·학생 OU의 Gemini/Gem 공유 허용과 지식 파일의 학생 열람 권한을 확인합니다.</p><strong>다음 행동</strong><p>실제 학생 자료 대신 연수용 안내문으로 시연하고, 게시 전 공유 범위를 다시 봅니다.</p></div></details>
+            <details><summary>시간이 부족할 때 삭제할 순서</summary><div><ol><li>예약 기능 직접 설정 삭제</li><li>기타 EDU+ 기능 카드 설명 축소</li><li>Classroom Gem 만들기 대신 학생 화면만 시연</li><li>Forms 문제 해결은 즉시 경로 B로 전환</li></ol><p><strong>삭제하지 않음:</strong> Classroom 수업 계획 초안과 결과 검토.</p></div></details>
+          </div>
+        </div>
+      </section>
+
+      <section id="finish" class="content-section content-section--dark tracked-section" aria-labelledby="finish-title">
+        <div class="section-shell finish-layout">
+          <div><p class="section-number" aria-hidden="true">12</p><h2 id="finish-title">하나를 골라, 다음 수업에 연결하세요.</h2><p>오늘 만든 결과는 완성품이 아니라 교사가 검토하고 수정하는 초안입니다.</p></div>
+          <div class="finish-actions">
+            <label><input type="checkbox" data-progress-id="finish-one-tool"><span>오늘 사용한 기능 중 하나를 선택했습니다.</span></label>
+            <label><input type="checkbox" data-progress-id="finish-no-pii"><span>학생 개인정보를 입력하지 않겠습니다.</span></label>
+            <label><input type="checkbox" data-progress-id="finish-review"><span>AI 결과의 사실·맥락·수업 적합성을 검토하겠습니다.</span></label>
+          </div>
+          <nav class="source-links" aria-label="공식 도움말과 개발 문서">
+            <a href="https://support.google.com/edu/classroom/answer/15410566?hl=ko" target="_blank" rel="noopener noreferrer">Google 클래스룸의 Gemini 공식 도움말</a>
+            <a href="https://support.google.com/docs/answer/16346789?hl=ko" target="_blank" rel="noopener noreferrer">Google Forms의 Gemini 공식 도움말</a>
+            <a href="https://support.google.com/edu/classroom/answer/16534159?hl=ko" target="_blank" rel="noopener noreferrer">Classroom Gems 공식 도움말</a>
+            <a href="./docs/content-sources.md">전체 출처와 확인 TODO</a>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Google 공식 도움말과 사용자 제공 자료를 바탕으로 자체 구성한 교육용 정적 교안입니다.</p>
+      <a href="#access-guide">처음으로</a>
+    </footer>
+
+    <button type="button" class="next-section-button" id="next-section-button" hidden data-print-hidden>
+      다음 핵심 섹션
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+
+    <dialog id="reset-dialog" class="confirm-dialog" aria-labelledby="reset-dialog-title">
+      <form method="dialog">
+        <h2 id="reset-dialog-title">전체 진행 상태를 초기화할까요?</h2>
+        <p>완료 체크, 운영 경로, 보기 모드가 이 브라우저의 기본값으로 돌아갑니다.</p>
+        <div>
+          <button type="button" class="secondary-button" data-dialog-value="cancel">취소</button>
+          <button type="button" class="danger-button" data-dialog-value="confirm">초기화</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
