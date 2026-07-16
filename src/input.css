@@ -3177,3 +3177,113 @@
     display: block !important;
   }
 }
+
+/* Full-screen presentation deck */
+html {
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+}
+
+body.presentation-mode {
+  overflow-x: hidden;
+}
+
+.presentation-mode main > .tracked-section {
+  height: 100svh;
+  min-height: 100svh;
+  padding-top: var(--header-height);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.presentation-mode .site-footer {
+  display: none;
+}
+
+.actual-capture {
+  display: block;
+  width: 100%;
+  max-height: min(54svh, 46rem);
+  object-fit: contain;
+  object-position: center;
+  border: 1px solid #cad4e2;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.slide-controls {
+  position: fixed;
+  z-index: 80;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem;
+  border: 1px solid rgba(128, 168, 226, .72);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(12, 35, 70, .92);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(12px);
+}
+
+.slide-controls button {
+  width: 2.7rem;
+  height: 2.7rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: transparent;
+}
+
+.slide-controls button:hover,
+.slide-controls button:focus-visible {
+  background: var(--blue);
+}
+
+.slide-controls svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.slide-controls span {
+  min-width: 4.2rem;
+  text-align: center;
+  font-size: .82rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.presentation-mode .next-section-button {
+  display: none !important;
+}
+
+@media (max-width: 52rem) {
+  .presentation-mode main > .tracked-section {
+    padding-top: var(--header-height);
+  }
+
+  .slide-controls {
+    right: .75rem;
+    bottom: .75rem;
+  }
+
+  .actual-capture {
+    max-height: 42svh;
+  }
+}
+
+@media print {
+  html { scroll-snap-type: none; }
+  .slide-controls { display: none !important; }
+  .presentation-mode main > .tracked-section {
+    height: auto;
+    min-height: auto;
+    overflow: visible;
+  }
+}

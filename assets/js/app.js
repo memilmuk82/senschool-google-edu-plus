@@ -9,7 +9,7 @@
   var STORAGE_PREFIX = "sen-training-v1.";
   var state = {
     route: readStorage("route", "A"),
-    mode: readStorage("mode", "practice"),
+    mode: readStorage("mode", "presentation"),
     progress: readJsonStorage("progress", {})
   };
   var currentSectionIndex = 0;
@@ -344,6 +344,49 @@
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
+  function replaceReconstructionsWithCaptures() {
+    var captures = [
+      "스크린샷 2026-07-16 035735.png",
+      "스크린샷 2026-07-16 035742.png",
+      "스크린샷 2026-07-16 035752.png",
+      "스크린샷 2026-07-16 041102.png",
+      "스크린샷 2026-07-16 041217.png",
+      "스크린샷 2026-07-16 041619.png",
+      "스크린샷 2026-07-16 041733.png",
+      "스크린샷 2026-07-16 041821.png",
+      "스크린샷 2026-07-16 041833.png",
+      "스크린샷 2026-07-16 041807.png",
+      "스크린샷 2026-07-16 041020.png",
+      "스크린샷 2026-07-16 041626.png",
+      "스크린샷 2026-07-15 134633.png",
+      "스크린샷 2026-07-15 134657.png",
+      "스크린샷 2026-07-16 042512.png",
+      "스크린샷 2026-07-16 042525.png"
+    ];
+    document.querySelectorAll(".mock-window").forEach(function (mock, index) {
+      var image = document.createElement("img");
+      image.className = "actual-capture";
+      image.src = "./assets/images/screenshots/" + captures[index];
+      image.alt = mock.closest("[data-step]") ? mock.closest("[data-step]").getAttribute("data-step-title") + " 실제 화면 캡처" : "실제 서비스 화면 캡처";
+      image.loading = index < 4 ? "eager" : "lazy";
+      image.decoding = "async";
+      mock.replaceWith(image);
+    });
+    document.querySelectorAll(".reconstruction-note").forEach(function (note) {
+      note.textContent = "사용자 제공 실제 화면 캡처입니다. 계정과 서비스 업데이트에 따라 화면은 달라질 수 있습니다.";
+    });
+  }
+
+  function createSlideControls() {
+    var controls = document.createElement("nav");
+    controls.className = "slide-controls";
+    controls.setAttribute("aria-label", "슬라이드 이동");
+    controls.innerHTML = '<button type="button" data-slide-prev aria-label="이전 슬라이드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><span id="slide-counter" aria-live="polite">1 / 1</span><button type="button" data-slide-next aria-label="다음 슬라이드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>';
+    document.body.appendChild(controls);
+    controls.querySelector("[data-slide-prev]").addEventListener("click", function () { moveSection(-1); });
+    controls.querySelector("[data-slide-next]").addEventListener("click", function () { moveSection(1); });
+  }
+
   function setMode(mode) {
     state.mode = mode === "presentation" ? "presentation" : "practice";
     writeStorage("mode", state.mode);
@@ -364,11 +407,18 @@
     var sections = visibleTrackedSections();
     var nextIndex = Math.max(0, Math.min(sections.length - 1, currentSectionIndex + direction));
     currentSectionIndex = nextIndex;
+    updateSlideCounter();
     sections[nextIndex].scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
     window.setTimeout(function () {
       var heading = sections[nextIndex].querySelector("h1, h2");
       if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
     }, prefersReducedMotion() ? 0 : 350);
+  }
+
+  function updateSlideCounter() {
+    var counter = document.getElementById("slide-counter");
+    var sections = visibleTrackedSections();
+    if (counter) counter.textContent = (currentSectionIndex + 1) + " / " + sections.length;
   }
 
   function bindPresentationMode() {
@@ -380,8 +430,10 @@
       if (state.mode !== "presentation") return;
       var tag = event.target.tagName;
       if (["INPUT", "TEXTAREA", "SELECT", "BUTTON"].indexOf(tag) !== -1 || event.target.isContentEditable) return;
-      if (event.key === "PageDown") { event.preventDefault(); moveSection(1); }
-      if (event.key === "PageUp") { event.preventDefault(); moveSection(-1); }
+      if (["PageDown", "ArrowRight", "ArrowDown", " "].indexOf(event.key) !== -1) { event.preventDefault(); moveSection(1); }
+      if (["PageUp", "ArrowLeft", "ArrowUp"].indexOf(event.key) !== -1) { event.preventDefault(); moveSection(-1); }
+      if (event.key === "Home") { event.preventDefault(); currentSectionIndex = 0; moveSection(0); }
+      if (event.key === "End") { event.preventDefault(); currentSectionIndex = visibleTrackedSections().length - 1; moveSection(0); }
     });
     setMode(state.mode);
   }
@@ -443,6 +495,7 @@
       });
       currentSectionIndex = sections.findIndex(function (section) { return section.id === id; });
       if (currentSectionIndex < 0) currentSectionIndex = 0;
+      updateSlideCounter();
     }
 
     if ("IntersectionObserver" in window) {
@@ -470,6 +523,8 @@
   renderGoals();
   renderFeatures();
   populatePrompts();
+  replaceReconstructionsWithCaptures();
+  createSlideControls();
   bindCopyButtons();
   bindProgress();
   bindRouteControls();
